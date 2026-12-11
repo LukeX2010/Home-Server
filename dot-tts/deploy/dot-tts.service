@@ -1,0 +1,12 @@
+[Unit]
+Description=Dot offline speech (Supertonic 3 / M4)
+
+[Service]
+WorkingDirectory=%h/Home-Server/dot-tts
+ExecStart=%h/Home-Server/dot-tts/.venv/bin/dot-tts serve
+Restart=on-failure
+RestartSec=3
+Environment=HF_HUB_OFFLINE=1
+
+[Install]
+WantedBy=default.target
